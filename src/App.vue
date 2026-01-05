@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import { something } from './secondsTransformations'
 
 const titles = {
   untilLessonStart: 'До начала урока',
@@ -13,6 +14,10 @@ let seconds = ref(5)
 let showingTitle = ref('untilLessonStart')
 
 function startCountdown() {
+  document.activeElement.blur()
+
+  something()
+
   const interval = setInterval(() => {
     seconds.value--
     console.log(seconds.value)
